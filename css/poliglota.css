@@ -1,0 +1,43 @@
+/* Treino poliglota (pg-) e meta do dia (mt-). Tokens e pecas vem de estilo.css e licao.css. */
+/* tela sem idioma definido: cinza de tinta, ate a resposta dar a cor */
+html.pg-n.pg-n.pg-n{--b:var(--no);--b2:#16202C;--c:var(--tinta);--campo:var(--album)}
+/* meta no topo */
+.mt-curta{display:flex;align-items:center;min-height:44px;min-width:44px;color:var(--suave);font-size:16px}.mt-curta .ic{width:22px;height:22px;margin-right:6px}.mt-curta b{font-weight:600;white-space:nowrap}
+/* folha da meta */
+.mt-op{display:flex;align-items:center;width:100%;min-height:64px;margin-top:10px;padding:9px 14px;border:2px solid var(--linha);border-radius:var(--r2);transition:transform var(--rapido)}.mt-op:active{transform:scale(.985)}
+.mt-op div{flex:1}.mt-op b{display:block;font-size:18px;font-weight:600;line-height:1.25}.mt-op span{font-size:16px;color:var(--suave)}.mt-op.on{border-color:var(--c)}.mt-op .ic{color:var(--c);stroke-width:3}
+.cx>.mt-nota{margin:14px 0 0;font-size:16px}
+/* aba Poliglota: tudo encosta embaixo, perto do dedao */
+.pg-aba{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 16px 16px}.pg-aba h1{font-size:34px}.pg-aba>p{color:var(--suave);margin-top:8px}.pg-aba h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:20px 0 12px}
+.pg-aba>.pg-ult{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:11px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}.pg-ult b{font-size:20px;font-weight:700;color:var(--tinta)}
+.cx .pg-aba{padding:0}.cx .pg-aba h1{font-size:24px}
+/* escolha dos idiomas: capas pequenas */
+.pg-cps{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-bottom:18px}
+.pg-cp{position:relative;display:flex;align-items:center;min-height:64px;padding:8px 10px 8px 20px;border:2px solid var(--linha);border-radius:var(--r2);overflow:hidden;transition:transform var(--rapido)}.pg-cp:active{transform:scale(.97)}
+.pg-cp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--b)}
+.pg-cp div{flex:1;min-width:0}.pg-cp b{display:block;font-size:18px;font-weight:600;line-height:1.2}.pg-cp span{display:block;font-size:15px;line-height:1.25;color:var(--suave)}
+.pg-cp .des{flex:none;width:34px;height:34px;color:var(--c)}.pg-cp .ic{flex:none;margin:0 5px;stroke-width:3}
+.pg-cp.on{background:var(--b);border-color:var(--b);color:#fff}.pg-cp.on::before{background:var(--b2)}.pg-cp.on span{color:#fff}
+/* etiqueta do idioma da vez: troca de cor a cada pergunta */
+.pg-tags{display:flex;flex-wrap:wrap;margin:0 0 -4px -8px}
+.pg-tag{display:inline-flex;align-items:center;min-height:36px;padding:2px 14px 2px 8px;margin:0 0 8px 8px;border-radius:var(--r1);background:var(--b);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.meio .pg-tag{animation:pg-chega var(--rapido) var(--curva)}@keyframes pg-chega{from{transform:translateX(-12px);opacity:0}}
+.pg-tag .des{width:28px;height:28px;margin-right:7px;color:rgba(255,255,255,.8)}.pg-tag .ic{width:20px;height:20px;margin:0 7px 0 1px;stroke-width:3}.pg-tag.pg-qual,.pg-tag.pg-dep{padding-left:14px}
+.pg-tag.pg-dep,.pg-tag.pg-qual{background:none;color:var(--suave);border:2px solid var(--linha);font-weight:600}
+.pg-tags+.ped{margin-top:12px}
+/* como a mesma ideia ja apareceu */
+.pg-ra{margin-bottom:14px}.pg-ra p{position:relative;padding-left:16px;font-size:16px;font-weight:600;line-height:1.4;color:var(--c);overflow-wrap:anywhere}.pg-ra p::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.aperta .pg-ra{display:none}
+/* que idioma e este */
+.pg-ids{grid-template-columns:1fr 1fr}.pg-ids .op{display:flex;align-items:center;padding:6px 8px 6px 10px;font-weight:600}.pg-ids .des{flex:none;width:32px;height:32px;margin-right:9px;color:var(--c)}
+/* fichas da mesma palavra */
+.pg-fs{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:16px}
+.pg-f.op{padding:8px 12px 9px;min-height:66px;background:var(--campo)}.pg-f span{display:block;font-size:15px;font-weight:600;line-height:1.25;color:var(--c)}.pg-f b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.pg-f.op.certo{background:var(--okf)}.pg-f.certo span{color:var(--ok)}.pg-f.op.erro{background:var(--malf)}.pg-f.erro span{color:var(--mal)}
+.pg-f .ic{top:9px;right:9px;margin:0;width:20px;height:20px}
+/* fim */
+.pg-fim{justify-content:flex-end}.pg-fim h1{margin:12px 0 8px}.pg-fim>p{font-size:18px;color:var(--suave)}
+.aperta .pg-tag{min-height:32px;font-size:17px}.aperta .pg-tags+.ped{margin-top:4px}.aperta .pg-fs{margin-top:8px;grid-gap:8px}.aperta .pg-f.op{min-height:58px;padding:5px 10px 6px}
+@media(max-width:350px){.pg-ids .des{width:26px;height:26px;margin-right:6px}.pg-cp{padding-left:16px;padding-right:6px}.pg-cp b{font-size:17px}.pg-cp .des{width:28px;height:28px}.pg-tag{font-size:17px;padding-right:11px}.pg-tag .des{width:24px;height:24px;margin-right:5px}}
+/* tela baixa: Comecar aparece sem rolar */
+@media(max-height:620px){.pg-aba{padding-top:12px;padding-bottom:10px}.pg-aba h1{font-size:28px}.pg-aba>p{margin-top:4px;font-size:16px;line-height:1.3}.pg-aba>.pg-ult{margin-top:8px;padding:6px 0}.pg-aba h2{font-size:18px;margin:10px 0 8px}.pg-cps{grid-gap:8px;margin-bottom:10px}.pg-cp{min-height:48px;padding-top:3px;padding-bottom:3px}}

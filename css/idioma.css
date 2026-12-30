@@ -1,0 +1,39 @@
+/* AGENTE 2: carimbo, Frases, Revisar e folha do tema. So o agente 2 edita este arquivo. */
+.aviso{margin:16px 16px 0;padding:14px 16px;background:var(--av);border-radius:6px}.aviso button{display:block;padding:0;margin-bottom:-8px;font-weight:700;text-decoration:underline;min-height:44px}
+/* carimbo: usado aqui, no fim da licao e no fim do jogo. Fio de fora fino, anel de dentro grosso, ondas de cancelamento saindo da esquerda */
+.car{position:relative;color:var(--c);border:1px solid;width:88%;min-height:92px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 14px;transform:rotate(var(--r));border-radius:var(--f);text-align:center}
+.car::before{content:"";position:absolute;top:2px;right:2px;bottom:2px;left:2px;border:2px solid;border-radius:var(--f);pointer-events:none}
+.car b{font-weight:700;font-size:18px;line-height:1.05}.car span{font-size:14px;color:inherit;font-weight:500;margin-top:3px}
+.id-onda{position:absolute;right:100%;top:50%;width:46px;height:32px;margin:-16px 1px 0 0;pointer-events:none}
+.car.forma,.car.forma::before{border-style:dashed}.car.f1{border-color:transparent}.car.f1::before{border-color:var(--c)}
+.bate{animation:b .45s var(--batida)}@keyframes b{from{transform:rotate(var(--r)) scale(1.6);opacity:0}}
+/* frases */
+.lista{padding:14px 16px 40px}
+.id-busca{position:relative}.id-busca .ic{position:absolute;left:14px;top:14px;color:var(--suave);pointer-events:none}
+.busca{display:block;width:100%;min-height:52px;padding:0 12px 0 46px;font:inherit;color:inherit;background:var(--branco);border:1.5px solid var(--linha);border-radius:8px;user-select:text;-webkit-user-select:text;appearance:none;-webkit-appearance:none}
+.busca:focus{outline:0;border-color:var(--c)}.busca::placeholder{color:var(--suave);opacity:1;font-size:16px}.busca:placeholder-shown::-webkit-search-cancel-button{display:none}
+.fila{display:flex;overflow-x:auto;margin:12px -16px 0;padding:0 8px 0 16px;scrollbar-width:none}.fila::-webkit-scrollbar{display:none}
+.fila button{flex:none;min-height:44px;padding:0 14px;margin-right:8px;border:1.5px solid var(--linha);background:var(--branco);border-radius:8px;font-weight:500;font-size:16px}.fila button:active{border-color:var(--c)}
+.nota{color:var(--suave);padding-top:12px;font-size:16px}
+.id-tit{display:flex;align-items:center;padding:28px 0 12px}.id-tit h2{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.id-pap{background:var(--branco);border-radius:6px;box-shadow:var(--e1);overflow:hidden}
+/* a linha de cima sobe 1px e some debaixo da borda do papel: assim nao sobra risco quando a busca esconde linhas */
+.lin{position:relative;top:-1px;border-top:1px solid var(--linha);padding:0 12px 0 14px}.lin .fr{border:0}.ouve.dev{margin:0 0 14px;padding:0 18px;min-height:44px}
+/* revisar: frase firme, lista do que volta, botao no pe */
+.vazio{flex:1;display:flex;flex-direction:column;padding:28px 16px calc(20px + env(safe-area-inset-bottom))}
+.vazio p{font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-.01em}.vazio p b{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.03em}.vazio p span{display:inline-block;width:100%;margin-top:8px;font-size:17px;font-weight:400;letter-spacing:0;color:var(--suave)}
+.id-rot{font-size:16px;font-weight:600;color:var(--suave);margin:28px 0 8px}
+.id-rol{list-style:none;padding:0;border-top:1px solid var(--linha)}.id-rol li{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--linha);font-size:18px}.id-rol span{font-size:16px;color:var(--suave);margin-left:12px;white-space:nowrap}
+.vazio .bt{margin-top:auto;border-radius:8px}.vazio .id-vao{flex:none;height:24px}
+/* folha do tema */
+.id-ft{display:flex;align-items:center;margin-bottom:12px;padding:12px;background:var(--album);border-radius:6px}.id-ft .selo{--fundo:var(--album);flex:none;width:112px;margin-right:14px}.id-ft .imp{height:72px}.id-ft div{flex:1;min-width:0}.id-ft p{color:var(--suave);font-size:16px;margin-top:5px;line-height:1.35}
+.lt{padding:0 14px;border-radius:8px;border-color:transparent}.lt:active{background:var(--papel)}.lt+.lt:not(.vai){border-color:var(--linha);border-radius:0}.lt span{color:var(--suave)}
+.lt b{flex:1;font-weight:600}.id-ti{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--c);margin-right:12px}.id-ti.on{background:var(--t)}
+.lt.vai,.lt.vai:active{background:var(--b);color:#fff;border-color:transparent}.lt.vai span{color:#fff;font-weight:700}.lt.vai .id-ti{border-color:#fff}.lt.vai+.lt.lt{border-color:transparent}
+#jt{margin-top:10px}
+.lt[disabled]{color:var(--suave)}.lt[disabled] .ic{width:20px;height:20px;margin-left:8px}.lt[disabled] .id-ti{border-color:var(--linha)}
+.cx>.tr-prova{margin:4px 0 18px;color:var(--tinta)}
+@media(max-width:350px){.busca{padding-left:42px}.id-busca .ic{left:11px}.lt{padding:0 10px;font-size:17px}.lt b{white-space:nowrap}}
+
+/* 48 temas: o que esta longe da tela nao e desenhado */
+.lista section{content-visibility:auto;contain-intrinsic-size:auto 860px}

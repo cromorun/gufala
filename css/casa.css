@@ -1,0 +1,16 @@
+/* AGENTE 2: folhas que sobem de baixo (aparencia, sair, tema). So o agente 2 edita este arquivo. */
+/* folha que sobe de baixo */
+#folha{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,20,32,.55);z-index:9;align-items:flex-end;justify-content:center}#folha.on{display:flex;animation:ca-veu var(--medio)}
+.cx{background:var(--branco);width:100%;max-width:520px;max-height:100%;overflow-y:auto;border-radius:14px 14px 0 0;box-shadow:var(--e3);padding:10px 16px calc(18px + env(safe-area-inset-bottom));animation:ca-sobe var(--medio) var(--curva)}
+@keyframes ca-veu{from{opacity:0}}@keyframes ca-sobe{from{transform:translateY(60px)}}
+.cx .bt{border-radius:8px}
+.ca-alca{display:block;width:40px;height:4px;border-radius:2px;background:var(--linha);margin:0 auto 16px}
+.cx h2{font-size:24px;line-height:1.1;letter-spacing:-.02em}.cx>p{color:var(--suave);margin:6px 0 16px}
+.li{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:62px;border-top:1px solid var(--linha);font-weight:600;font-size:18px}.li span{font-weight:500;font-size:16px;color:var(--c);margin-left:12px}
+/* aparencia: amostra de cada opcao */
+.ca-op{justify-content:flex-start;border:2px solid var(--linha);border-radius:8px;padding:8px 12px 8px 8px;margin-top:10px;min-height:68px}.ca-op.on{border-color:var(--tinta)}
+.ca-am{display:flex;flex:none;width:64px;height:48px;border-radius:6px;overflow:hidden;margin-right:14px;border:1px solid var(--linha)}
+.ca-am i{flex:1;background:#EDF1F3;padding:9px 0 0 9px}.ca-am i.e{background:#121E29}
+.ca-am i::before{content:"";display:block;height:9px;background:#245B8F;border-radius:3px 0 0 3px}.ca-am i::after{content:"";display:block;height:20px;margin-top:5px;background:#FCFDFD;border-radius:3px 0 0 0}
+.ca-am i.e::before{background:#93C3E8}.ca-am i.e::after{background:#263746}
+.ca-op .ic{margin-left:auto}

@@ -1,0 +1,80 @@
+/* AGENTE 3: licoes (moldura, exercicios, faixa de resposta) e fim. So o agente 3 edita este arquivo. */
+.lic{position:relative;flex:1;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:8px 18px 0}
+.barra{display:flex;align-items:center;flex:none}.barra button{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 6px 0 -12px}
+/* na licao a barra fica sem o tamandua e na cor do idioma: aqui manda a frase. Ela parte de onde estava e vai ate o ponto novo */
+.lic .lg-cab{display:none}.lic .lg-tr{height:6px;border-radius:3px}.lic .lg-tr i{border-radius:3px;background:var(--c)}
+.lic .lg-tr i{animation:li-lingua var(--medio) var(--curva);transition:transform var(--medio) var(--curva)}@keyframes li-lingua{from{transform:translateX(var(--de))}}
+/* sobra de cima: recebe o desenho sem nunca empurrar o conteudo (desce() mede e esconde) */
+.li-vista{position:relative;flex:1 1 0;min-height:0}.li-vista>*{position:absolute;left:0;bottom:0}
+.li-selo .imp,.li-q .imp{position:relative;padding-top:75%}.li-selo .des,.li-q .des{position:absolute;top:0;left:0}
+.meio{padding-bottom:14px}
+.ped{color:var(--suave);font-weight:500;margin:16px 0 8px}
+.alvo{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.022em;overflow-wrap:anywhere}.alvo.li-m{font-size:26px}
+.trad{font-size:20px;line-height:1.3;margin-top:8px;color:var(--suave)}
+.ouves{display:flex;gap:10px;margin-top:18px}.sem{color:var(--suave);font-size:16px;margin-top:14px}
+.lic .ouve{background:var(--branco);transition:transform var(--rapido)}.lic .ouve:active,.grande:active{transform:scale(.96)}
+.grande{position:relative;width:132px;height:132px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;margin:12px auto 0;box-shadow:inset 0 -3px 0 rgba(8,22,36,.2);transition:transform var(--rapido)}.grande svg{width:56px;height:56px}
+.escuta{display:flex;flex-direction:column;align-items:center}.escuta .ouve{padding:0 18px}.grande.ou{width:112px;height:112px;margin:10px}
+/* opcoes: papel. O lugar do sinal (certo ou errado) ja fica reservado, pra linha nao quebrar diferente depois da resposta */
+.ops{display:grid;grid-gap:10px;gap:10px;margin-top:22px}
+.op{position:relative;background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r2);box-shadow:var(--e1);min-height:56px;padding:11px 46px 11px 16px;font-size:18px;font-weight:500;line-height:1.25;overflow-wrap:anywhere;transition:transform var(--rapido)}
+.op:active{transform:scale(.985)}
+.op .ic{position:absolute;right:13px;top:50%;margin-top:-12px;stroke-width:3}
+.op.certo{border-color:var(--ok);background:var(--okf)}.op.certo .ic{color:var(--ok)}
+.op.erro{border-color:var(--mal);background:var(--malf)}.op.erro .ic{color:var(--mal)}
+.op.sel{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.op.fora{opacity:.6;box-shadow:none}
+.pares{grid-template-columns:1fr 1fr}.pares .op{padding-right:12px;padding-left:14px}.pares .op[data-l="0"]{background:var(--album);font-weight:600}.pares .op.op.sel{background:var(--no);border-color:var(--no);color:#fff;box-shadow:none}
+.pares .op.op.certo{background:var(--okf);color:var(--tinta);box-shadow:none}.pares .op.op.erro{background:var(--malf)}
+.pares .op .ic{top:-9px;right:-7px;margin:0;width:22px;height:22px;padding:3px;border-radius:50%;color:#fff;background:var(--okb)}.pares .op.erro .ic{color:#fff;background:var(--malb)}
+/* montar: linha pautada e fichas. A pauta tem o passo exato de uma fila de etiquetas */
+.resp{--ps:54px;min-height:108px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:2px 0 6px;background-image:linear-gradient(rgba(0,0,0,0) calc(100% - 2px),var(--linha) calc(100% - 2px));background-size:100% var(--ps)}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fi{position:relative;background:var(--branco);border:1.5px solid var(--linha);border-radius:8px;box-shadow:var(--e1);min-height:46px;padding:8px 14px;font-weight:600;transition:transform var(--rapido)}.fi:active{transform:scale(.96)}
+.fi.usada{visibility:hidden}
+/* microfone: o anel pulsa sozinho, sem redesenhar a sombra */
+.mic::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:5px solid var(--c);opacity:0;pointer-events:none}
+.mic.ativo::after{animation:li-anel 1.4s ease-out infinite}@keyframes li-anel{from{transform:scale(1);opacity:.7}to{transform:scale(1.2);opacity:0}}
+.mic.li-ok{background:var(--okb)}
+.aviva{min-height:48px;margin-top:12px;display:flex;flex-direction:column;justify-content:flex-end}.ouvi{text-align:center}
+/* rodape e faixa de resposta: papel que sobe */
+.pe{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:12px 18px calc(16px + env(safe-area-inset-bottom));background:var(--papel)}.pe:empty{padding:0}
+.pe.certo,.pe.erro{padding-top:18px;border-radius:var(--r4) var(--r4) 0 0;animation:li-sobe var(--medio) var(--curva)}@keyframes li-sobe{from{transform:translateY(50%)}}
+.pe.certo{background:var(--okf);color:var(--ok)}.pe.erro{background:var(--malf);color:var(--mal)}
+.li-rp{display:flex;align-items:flex-start;margin-bottom:14px}.li-ri{width:30px;height:30px;padding:5px;margin:0 12px 0 0;border-radius:50%;color:#fff;background:var(--okb);stroke-width:3.4}.erro .li-ri{background:var(--malb)}
+.pe p{flex:1;min-width:0;font-weight:500;line-height:1.35;padding-top:3px;overflow-wrap:anywhere}.pe p b{display:block;font-size:20px;font-weight:700;line-height:1.25}
+/* completa a frase: as quatro opcoes ficam empilhadas e invisiveis na lacuna, entao ela ja nasce com a largura final */
+.li-cola{white-space:nowrap}
+.falta{display:inline-grid;max-width:100%;text-align:center;border-bottom:3px solid var(--c);background:var(--campo);border-radius:var(--r1) var(--r1) 0 0;padding:0 6px}
+.falta i{grid-area:1/1;font-style:normal;visibility:hidden}.falta i.on{visibility:visible;color:var(--ok)}.li-errou i.on{color:var(--mal)}
+/* responde: fala de alguem em balao, ou situacao num papel */
+.balao{margin-top:12px;margin-right:28px;background:var(--branco);border:1.5px solid var(--linha);border-radius:var(--r3) var(--r3) var(--r3) var(--r1);padding:13px 16px;box-shadow:var(--e1);font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}.balao small{display:block;font-size:16px;font-weight:400;letter-spacing:0;color:var(--suave);margin-top:3px}
+.li-cena{display:flex;align-items:center;background:var(--branco);border-radius:var(--r1);box-shadow:var(--e2);padding:10px;margin-top:12px}.li-cena .imp{flex:none;width:108px;height:81px;margin-right:14px}.li-cena p{flex:1;min-width:0;font-size:20px;font-weight:600;line-height:1.25}
+/* fim */
+.fim{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.li-cb{display:flex;flex-direction:column;align-items:center;text-align:center}
+.li-tx h1{margin-bottom:12px}.li-tx p{font-size:18px;color:var(--suave)}
+.li-premio{position:relative;width:236px;margin-bottom:62px}.li-q{position:relative}.li-q .li-tinta{position:absolute;top:0;left:0;right:0;animation:li-tinta .5s .1s ease-out both}@keyframes li-tinta{from{opacity:0}}
+.li-premio .car{position:absolute;right:-26px;bottom:-40px;width:auto;min-width:132px;max-width:190px;min-height:84px;padding:12px 18px;background:var(--selo)}
+.li-premio .car b{font-size:22px}.li-premio .car span{font-size:16px}
+.li-premio .bate{animation-delay:.55s;animation-fill-mode:both}
+.li-vis{display:flex;margin-bottom:26px}.li-vis .selo{width:104px;margin:0 4px}.li-vis .imp{height:66px}
+.olha{margin-top:22px}.olha h2{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.li-lista{background:var(--branco);border-radius:var(--r3);box-shadow:var(--e1);padding:0 14px}.li-lista .fr:last-child{border:0}
+/* com "Pra olhar de novo": o premio encolhe e o texto vai pro lado */
+.tem .li-cb{flex-direction:row;text-align:left}.tem .li-tx{flex:1;min-width:0}.tem .li-tx h1{font-size:30px;margin-bottom:8px}.tem .li-tx p{font-size:17px;line-height:1.35}
+.tem .li-premio{flex:none;width:136px;margin:0 28px 26px 0}.tem .li-premio .car{right:-14px;bottom:-26px;min-width:88px;max-width:124px;min-height:0;padding:8px 11px 7px}.tem .li-premio .car b{font-size:15px;line-height:1}.tem .li-premio .car span{font-size:14px;margin-top:1px;line-height:1.1}
+.tem .li-vis{flex:none;margin:0 18px 0 0}.tem .li-vis .selo{margin:0}.tem .li-vis .selo+.selo{display:none}
+/* tela baixa ou texto comprido: mesma tela, com menos folga */
+.aperta .li-vista{display:none}.aperta .meio{margin-top:auto}
+.aperta .ped{margin:6px 0 4px}.aperta .alvo,.aperta .alvo.li-m{font-size:26px}.aperta .trad{font-size:18px;margin-top:4px}.aperta .ouves{margin-top:10px}.aperta .ouve{min-height:44px}.aperta .meio{padding-bottom:8px}
+.aperta .ops{grid-gap:7px;gap:7px;margin-top:10px}.aperta .op{min-height:46px;padding:7px 42px 7px 14px;font-size:17px}.aperta .pares .op{padding-right:12px}.aperta .fichas{margin-top:10px;gap:6px}.aperta .fi{min-height:44px;padding:6px 12px}
+.aperta .resp{--ps:50px;min-height:100px;margin-top:8px;gap:6px;padding-bottom:4px}
+.aperta .grande{margin-top:8px;width:96px;height:96px}.aperta .grande.ou{margin:8px}.aperta .escuta{flex-direction:row;justify-content:center}.aperta .escuta .ouve{margin-left:12px}.aperta .aviva{margin-top:6px}
+.aperta .pe{padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.aperta .pe.certo,.aperta .pe.erro{padding-top:12px}.aperta .li-rp{margin-bottom:8px}.aperta .li-ri{width:24px;height:24px;padding:4px;margin-right:9px}.aperta .pe p{line-height:1.3}.aperta .pe p b{font-size:18px}.aperta .bt{min-height:48px;padding:6px 10px}.aperta .pe:empty{padding:0}
+.aperta .balao,.aperta .li-cena{margin-top:4px}.aperta .balao{font-size:19px;padding:8px 12px}.aperta .balao small{margin-top:1px}.aperta .li-cena .imp{width:76px;height:57px}.aperta .li-cena{padding:7px}.aperta .li-cena p{font-size:18px}
+@media(max-height:600px){.grande.ou,.aperta .grande.ou{width:84px;height:84px;margin:8px}.li-premio{width:176px;margin-bottom:46px}.li-premio .car{bottom:-32px;min-width:104px;min-height:0;padding:10px 14px 9px}.li-premio .car b{font-size:17px}.li-premio .car span{font-size:14px}.li-vis{margin-bottom:16px}.li-vis .selo{width:88px}.li-vis .imp{height:54px}.fim{padding:10px 0}.li-tx h1{font-size:34px}}
+/* sem gap em flex */
+.semgap .fichas>*,.semgap .resp>*{margin:0 8px 8px 0}.semgap .aperta .resp{--ps:52px}.semgap .ouves>*{margin-right:10px}
+/* meio termo: falta pouco pra caber, entao so as folgas encolhem */
+.justa .ped{margin:8px 0 6px}.justa .alvo{font-size:30px}.justa .alvo.li-m{font-size:25px}.justa .ouves{margin-top:12px}.justa .ops{grid-gap:8px;gap:8px;margin-top:14px}.justa .op{min-height:52px;padding-top:8px;padding-bottom:8px}.justa .meio{padding-bottom:10px}.justa .grande.ou{width:100px;height:100px;margin:4px 0 8px}.justa .aviva{margin-top:6px}.justa .li-rp{margin-bottom:10px}.justa .pe.certo,.justa .pe.erro{padding-top:14px}.justa .fichas,.justa .resp{margin-top:12px}.justa .balao{font-size:20px;padding:10px 14px}
