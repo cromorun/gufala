@@ -97,7 +97,7 @@ function pgOuve(e){pgCor(e.l,1);const t=e.i[e.l],so=[e.l,...mist(pol.ls.filter(l
 /* a mesma ideia em voz alta num idioma e depois no outro */
 function pgFala(e,p=0,falhou=0){const l=e.ls[p],i=e.i,t=i[l],diz='Toca no microfone e fala.';let n=0;pgCor(l);
  const certa=e.ls.map(x=>i[x]).join(' / ');
- pgTela(`${pgRastro(p?[l]:e.ls)}${pgTags(e.ls.map((x,k)=>k>p?`<span class="pg-tag pg-dep">${pgIdi(x).nome}</span>`:pgTag(x,k<p)).join(''))}<p class="ped">${p?'Agora a mesma ideia':'Fala em voz alta'} em ${pgNm(l)}</p><div class="alvo" lang="${l}">${t}</div><p class="trad">${i.pt}</p>${btOuve()}<div class="aviva"><p class="ouvi" aria-live="polite">${diz}</p></div><button class="grande mic" id="mic" aria-label="Falar">${MIC}</button>`,'<button class="bt leve" id="pula">Agora não posso falar</button>',p?faixa(-1,certa,i.pt):'');
+ pgTela(`${pgRastro(p?[l]:e.ls)}${pgTags(e.ls.map((x,k)=>k>p?`<span class="pg-tag pg-dep">${pgIdi(x).nome}</span>`:pgTag(x,k<p)).join(''))}<p class="ped">${p?'Agora a mesma ideia':'Fala em voz alta'} em ${pgNm(l)}</p><div class="alvo" lang="${l}">${t}</div><p class="trad">${i.pt}</p>${btOuve()}<div class="aviva"><p class="ouvi" aria-live="polite">${diz}</p></div><button class="grande mic" id="mic" aria-label="Falar">${MIC}</button>`,'<button class="bt pular" id="pula">Pular esta tarefa</button>',p?faixa(-1,certa,i.pt):'');
  ligaOuve(t);falar(t);
  const vai=ok=>{pgAnota(l,i,ok);if(!p){bip(ok);pol.ra=[...new Set([...pol.ra,l])];return pgFala(e,1,!ok)}pgFim(ok&&!falhou,certa,i.pt)};
  /* pular nao conta como erro; daqui pra frente as perguntas de falar viram de escolher */
